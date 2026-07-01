@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  min-width: 520px;
+}
+
+.table thead th {
+  text-align: left;
+  padding: var(--space-4);
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  color: #fff;
+  background: var(--color-primary);
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  vertical-align: top;
+}
+
+.table tbody td strong {
+  color: var(--color-text);
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--color-surface-alt);
+}
+
+.table tbody tr:hover {
+  background: rgba(var(--color-secondary-rgb), 0.06);
+}
+
+.table--bordered td,
+.table--bordered th {
+  border: 1px solid var(--color-border);
+}
+
+.table caption {
+  caption-side: bottom;
+  padding: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* Status pill inside tables */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-pill);
+}
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.status--open {
+  background: rgba(40, 167, 69, 0.12);
+  color: var(--color-success);
+}
+.status--review {
+  background: rgba(240, 173, 78, 0.15);
+  color: #b5730b;
+}
+.status--closed {
+  background: rgba(220, 53, 69, 0.12);
+  color: var(--color-danger);
+}

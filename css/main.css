@@ -1,0 +1,25 @@
+/* ==========================================================================
+   main.css — global foundation bundle
+   Imported by every page. Page-specific and specialized component styles
+   (timeline, testimonials, publication-card, and css/pages/*) are linked
+   individually per page so each document only ships what it needs.
+   ========================================================================== */
+
+/* Base */
+@import url("base/reset.css");
+@import url("base/variables.css");
+@import url("base/typography.css");
+@import url("base/animations.css");
+
+/* Layout */
+@import url("layout/grid.css");
+@import url("layout/navbar.css");
+@import url("layout/footer.css");
+
+/* Shared components used across all pages */
+@import url("components/buttons.css");
+@import url("components/cards.css");
+@import url("components/forms.css");
+@import url("components/alerts.css");
+@import url("components/modals.css");
+@import url("components/search.css");

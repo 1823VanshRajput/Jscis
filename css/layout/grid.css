@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Layout primitives — container, grid, sections
+   Mobile-first. Breakpoints: 480 / 768 / 1024 / 1440
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-12);
+  }
+}
+
+.section--tight {
+  padding-block: var(--space-8);
+}
+
+.section--alt {
+  background: var(--color-surface-alt);
+}
+
+.section--primary {
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.section--primary h1,
+.section--primary h2,
+.section--primary h3,
+.section--primary p,
+.section--primary .section-eyebrow {
+  color: #fff;
+}
+
+.section--primary .section-eyebrow {
+  color: var(--color-accent);
+}
+
+.section-head {
+  margin-bottom: var(--space-7);
+}
+
+/* Fluid auto-fit grid */
+.grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.grid--2 {
+  grid-template-columns: 1fr;
+}
+.grid--3 {
+  grid-template-columns: 1fr;
+}
+.grid--4 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .grid--2,
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.grid--auto-lg {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Two-column split (content + aside) */
+.split {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split--reverse > :first-child {
+    order: 2;
+  }
+}
+
+.layout-with-sidebar {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .layout-with-sidebar {
+    grid-template-columns: 280px 1fr;
+  }
+  .layout-with-sidebar--right {
+    grid-template-columns: 1fr 300px;
+  }
+}
+
+/* Spacing helpers */
+.mt-0 { margin-top: 0; }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.gap-4 { gap: var(--space-4); }
+
+.flex {
+  display: flex;
+  gap: var(--space-4);
+}
+.flex-wrap { flex-wrap: wrap; }
+.flex-center {
+  align-items: center;
+  justify-content: center;
+}
+.flex-between {
+  align-items: center;
+  justify-content: space-between;
+}
+.flex-col { flex-direction: column; }

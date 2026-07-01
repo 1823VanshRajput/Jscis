@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Design Tokens — JSCIS
+   CSS Custom Properties for colors, spacing, typography, radius, shadows.
+   Dark mode overrides live under [data-theme="dark"].
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --color-primary: #0f4c81;
+  --color-primary-rgb: 15, 76, 129;
+  --color-secondary: #1b6ca8;
+  --color-secondary-rgb: 27, 108, 168;
+  --color-accent: #ffd166;
+  --color-accent-rgb: 255, 209, 102;
+
+  /* Status colors */
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #f0ad4e;
+  --color-info: #1b6ca8;
+
+  /* Surfaces & text */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef2f7;
+  --color-text: #1f2937;
+  --color-text-muted: #556070;
+  --color-border: #dbe3ec;
+  --color-overlay: rgba(15, 23, 42, 0.55);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #0f4c81 0%, #1b6ca8 100%);
+  --gradient-accent: linear-gradient(135deg, #1b6ca8 0%, #0f4c81 60%, #08355c 100%);
+  --gradient-hero: linear-gradient(150deg, #0b3a63 0%, #0f4c81 45%, #1b6ca8 100%);
+
+  /* Typography */
+  --font-heading: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 3rem;
+  --fs-4xl: 3.75rem;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-normal: 1.65;
+
+  /* Spacing scale (8pt) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(27, 108, 168, 0.35);
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-narrow: 880px;
+  --navbar-height: 74px;
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 260ms ease;
+  --transition-slow: 480ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-navbar: 1000;
+  --z-dropdown: 1010;
+  --z-modal: 1100;
+  --z-toast: 1200;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0b1220;
+  --color-surface: #131c2e;
+  --color-surface-alt: #1b2740;
+  --color-text: #e6ecf5;
+  --color-text-muted: #9fb0c7;
+  --color-border: #26344d;
+  --color-overlay: rgba(3, 8, 18, 0.7);
+
+  --gradient-hero: linear-gradient(150deg, #060f1f 0%, #0f2b48 55%, #123a5e 100%);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+}

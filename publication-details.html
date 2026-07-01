@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full article details: abstract, authors, keywords, citation, DOI and downloads." />
+  <meta name="theme-color" content="#0f4c81" />
+  <title>Publication Details — JSCIS</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("jscis-theme");
+        t = t ? JSON.parse(t) : null;
+        var d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", t || (d ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components/publication-card.css" />
+  <link rel="stylesheet" href="css/pages/publications.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================ NAVBAR ============================ -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a class="navbar__brand" href="index.html" aria-label="JSCIS home">
+        <img src="assets/logos/jscis-logo.svg" alt="" width="42" height="42" />
+        <span class="navbar__brand-text">
+          <span class="abbr">JSCIS</span>
+          <span class="full">Science • Computing • Interdisciplinary</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="navbar__menu" id="primary-menu">
+          <li class="navbar__item"><a class="navbar__link" href="index.html">Home</a></li>
+          <li class="navbar__item navbar__item--has-dropdown">
+            <a class="navbar__link" href="vision.html">About
+              <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <ul class="navbar__dropdown">
+              <li><a href="vision.html">Vision &amp; Mission</a></li>
+              <li><a href="scope.html">Aims &amp; Scope</a></li>
+              <li><a href="editorial.html">Editorial Board</a></li>
+            </ul>
+          </li>
+          <li class="navbar__item navbar__item--has-dropdown">
+            <a class="navbar__link" href="publications.html">Publications
+              <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <ul class="navbar__dropdown">
+              <li><a href="publications.html">All Publications</a></li>
+              <li><a href="call-for-papers.html">Call for Papers</a></li>
+            </ul>
+          </li>
+          <li class="navbar__item navbar__item--has-dropdown">
+            <a class="navbar__link" href="author-guidelines.html">For Authors
+              <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <ul class="navbar__dropdown">
+              <li><a href="author-guidelines.html">Author Guidelines</a></li>
+              <li><a href="submit-journal.html">Submit Manuscript</a></li>
+              <li><a href="publication-ethics.html">Publication Ethics</a></li>
+              <li><a href="peer-review-policy.html">Peer Review Policy</a></li>
+            </ul>
+          </li>
+          <li class="navbar__item"><a class="navbar__link" href="faq.html">FAQ</a></li>
+          <li class="navbar__item"><a class="navbar__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="login.html">Log in</a>
+        <a class="btn btn--primary btn--sm" href="submit-journal.html">Submit Paper</a>
+        <button class="navbar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="navbar__backdrop" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span class="breadcrumb__sep">/</span>
+          <a href="publications.html">Publications</a><span class="breadcrumb__sep">/</span>
+          <span aria-current="page">Article</span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" data-pub-detail>
+      <div class="container layout-with-sidebar layout-with-sidebar--right">
+        <!-- Main article -->
+        <article class="article">
+          <div class="article__badges">
+            <span class="badge" data-field="category">Category</span>
+            <span class="badge badge--accent" data-field="type">Type</span>
+            <span class="badge badge--success">Open Access</span>
+          </div>
+          <h1 class="article__title" data-field="title">Loading…</h1>
+
+          <div class="article__authors">
+            <div class="article__author">
+              <span class="article__author-avatar"></span>
+              <span>
+                <span class="article__author-name" data-field="authors">Authors</span><br />
+                <span class="article__author-affil">Corresponding authors · JSCIS</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="article__meta-bar">
+            <div class="item"><div class="k">Published</div><div class="v" data-field="year">2024</div></div>
+            <div class="item"><div class="k">Issue</div><div class="v" data-field="volume">Vol —</div></div>
+            <div class="item"><div class="k">DOI</div><div class="v"><a data-field="doi" href="#" target="_blank" rel="noopener">—</a></div></div>
+            <div class="item"><div class="k">License</div><div class="v">CC-BY 4.0</div></div>
+          </div>
+
+          <div class="article__section">
+            <h2>Abstract</h2>
+            <p data-field="excerpt">Abstract text loading…</p>
+            <p>The full methodology, experimental results and supplementary datasets are available in the downloadable PDF. All code and data supporting the conclusions are deposited in the associated open repository in accordance with the JSCIS data-availability policy.</p>
+          </div>
+
+          <div class="article__section">
+            <h2>Keywords</h2>
+            <div class="keyword-list" data-field="keywords"></div>
+          </div>
+
+          <div class="article__section">
+            <h2>How to Cite</h2>
+            <div class="citation-box">
+              <code data-field="citation">Citation loading…</code>
+              <button class="btn btn--ghost btn--sm citation-copy" type="button" data-copy="[data-field='citation']">Copy</button>
+            </div>
+          </div>
+
+          <div class="article__section">
+            <h2>Related Publications</h2>
+            <div class="grid grid--3" data-related></div>
+          </div>
+        </article>
+
+        <!-- Aside -->
+        <aside class="article-aside">
+          <div class="card download-card">
+            <a class="btn btn--primary btn--block" href="#" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <p class="download-card__format">PDF · Full Text · ~1.8 MB</p>
+            <a class="btn btn--outline btn--block btn--sm mt-4" href="#">Export Citation (BibTeX)</a>
+          </div>
+
+          <div class="card">
+            <h4 class="card__title" style="font-size:var(--fs-base)">Article Metrics</h4>
+            <div class="metric-grid mt-4">
+              <div class="metric"><div class="v" data-field="views">0</div><div class="k">Views</div></div>
+              <div class="metric"><div class="v" data-field="downloads">0</div><div class="k">Downloads</div></div>
+              <div class="metric"><div class="v" data-field="citations">0</div><div class="k">Citations</div></div>
+              <div class="metric"><div class="v">37</div><div class="k">Altmetric</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 class="card__title" style="font-size:var(--fs-base)">Share</h4>
+            <div class="footer__social mt-4" style="margin-top:var(--space-3)">
+              <a href="#" aria-label="Share on X" style="background:var(--color-surface-alt);color:var(--color-primary)"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.9L0 1.2h7.6l5.2 6.9 6.1-6.9z"/></svg></a>
+              <a href="#" aria-label="Share on LinkedIn" style="background:var(--color-surface-alt);color:var(--color-primary)"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <div class="footer__brand">
+            <img src="assets/logos/jscis-logo.svg" alt="" width="44" height="44" />
+            JSCIS
+          </div>
+          <p>The Journal of Science, Computing &amp; Interdisciplinary Studies is a peer-reviewed, open-access journal advancing rigorous research across disciplines since 2018.</p>
+          <div class="footer__badges">
+            <span class="footer__badge">ISSN 2789-4162</span>
+            <span class="footer__badge">e-ISSN 2789-4170</span>
+            <span class="footer__badge">CC-BY 4.0</span>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Explore</h4>
+          <ul class="footer__links">
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="editorial.html">Editorial Board</a></li>
+            <li><a href="vision.html">Vision &amp; Mission</a></li>
+            <li><a href="scope.html">Aims &amp; Scope</a></li>
+            <li><a href="call-for-papers.html">Call for Papers</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>For Authors</h4>
+          <ul class="footer__links">
+            <li><a href="author-guidelines.html">Author Guidelines</a></li>
+            <li><a href="submit-journal.html">Submit Manuscript</a></li>
+            <li><a href="peer-review-policy.html">Peer Review Policy</a></li>
+            <li><a href="publication-ethics.html">Publication Ethics</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Editorial Office, Global Science Tower,<br />114 Research Avenue, Geneva, Switzerland</span>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>editorial@jscis.org</span>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.36 1.86.7 2.73a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.35-1.35a2 2 0 0 1 2.11-.45c.87.34 1.79.57 2.73.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+41 22 555 0142</span>
+          </div>
+          <div class="footer__social">
+            <a href="#" aria-label="JSCIS on Twitter/X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.9L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.5h2L6.5 3.3H4.3l13.3 17.4z"/></svg></a>
+            <a href="#" aria-label="JSCIS on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a href="#" aria-label="JSCIS on ResearchGate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 0H4.4A4.4 4.4 0 0 0 0 4.4v15.2A4.4 4.4 0 0 0 4.4 24h15.2a4.4 4.4 0 0 0 4.4-4.4V4.4A4.4 4.4 0 0 0 19.6 0zM8.9 15.7c-1.9 0-3.1-1.5-3.1-3.7s1.2-3.7 3-3.7c1.1 0 1.8.4 2.3 1v-.8h1.5v6.6c0 .5-.4.3-1.5.3zm8.6-3.3c-.5.6-1.2.9-2 .9-.8 0-1.4-.3-1.8-.8v.7c0 .2-1.5.2-1.5 0V6.2c0-.2 1.5-.2 1.5 0v3c.4-.5 1-.8 1.8-.8.8 0 1.5.3 2 .9.5.6.7 1.4.7 2.5s-.2 2-.7 2.6z"/></svg></a>
+            <a href="#" aria-label="JSCIS on YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; <span data-current-year>2025</span> Journal of Science, Computing &amp; Interdisciplinary Studies. All rights reserved.</p>
+        <ul class="footer__bottom-links">
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="publication-ethics.html">Publication Ethics</a></li>
+          <li><a href="peer-review-policy.html">Peer Review</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
