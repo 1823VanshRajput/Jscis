@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Publications listing + details
+   ========================================================================== */
+
+.page-hero {
+  background: var(--gradient-hero);
+  color: #fff;
+  padding-block: var(--space-9);
+}
+.page-hero h1 {
+  color: #fff;
+}
+.page-hero p {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 62ch;
+}
+.page-hero .breadcrumb {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: var(--space-4);
+}
+.page-hero .breadcrumb a {
+  color: rgba(255, 255, 255, 0.85);
+}
+.page-hero .breadcrumb [aria-current="page"] {
+  color: #fff;
+}
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.volume-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.volume-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.volume-item:hover,
+.volume-item.is-active {
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+}
+.volume-item .badge {
+  margin-left: auto;
+}
+
+/* Publication details */
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.article__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.article__title {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  line-height: var(--lh-tight);
+}
+
+.article__authors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.article__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+.article__author-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface-alt);
+  object-fit: cover;
+}
+.article__author-name {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+.article__author-affil {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+.article__author sup {
+  color: var(--color-secondary);
+}
+
+.article__meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+}
+.article__meta-bar .item .k {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.article__meta-bar .item .v {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+.article__meta-bar .item .v a {
+  color: var(--color-secondary);
+}
+
+.article__section h2 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.article__section p {
+  max-width: none;
+  margin-bottom: var(--space-3);
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.citation-box {
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-size: var(--fs-sm);
+  position: relative;
+}
+.citation-box code {
+  background: transparent;
+  color: var(--color-text);
+  display: block;
+  padding-right: 3rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.citation-copy {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+/* Sticky download/metrics aside */
+.article-aside {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.download-card {
+  text-align: center;
+  padding: var(--space-6);
+}
+.download-card__format {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.metric-grid .metric {
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+}
+.metric .v {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-lg);
+  color: var(--color-primary);
+}
+[data-theme="dark"] .metric .v {
+  color: var(--color-accent);
+}
+.metric .k {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}

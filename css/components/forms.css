@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .form-row--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+
+.form-label .req {
+  color: var(--color-danger);
+}
+
+.form-hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  font-size: var(--fs-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-focus);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 130px;
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23556070' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.4rem;
+}
+
+/* Input with affix (icon / password toggle) */
+.input-affix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-affix .form-control {
+  padding-left: 2.6rem;
+}
+
+.input-affix__icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.input-affix__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  color: var(--color-text-muted);
+  padding: 4px;
+  display: inline-flex;
+}
+.password-toggle:hover {
+  color: var(--color-primary);
+}
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.password-toggle .icon-eye-off {
+  display: none;
+}
+.password-toggle.is-visible .icon-eye-off {
+  display: block;
+}
+.password-toggle.is-visible .icon-eye {
+  display: none;
+}
+
+/* Validation states */
+.form-group.is-valid .form-control {
+  border-color: var(--color-success);
+}
+.form-group.is-invalid .form-control {
+  border-color: var(--color-danger);
+}
+
+.form-error {
+  font-size: var(--fs-xs);
+  color: var(--color-danger);
+  min-height: 1em;
+  display: none;
+}
+.form-group.is-invalid .form-error {
+  display: block;
+}
+
+/* Checkbox / radio */
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.form-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.form-check a {
+  color: var(--color-secondary);
+  font-weight: var(--fw-medium);
+}
+
+/* Password strength meter */
+.password-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.password-meter__bars {
+  display: flex;
+  gap: 5px;
+}
+
+.password-meter__bar {
+  height: 5px;
+  flex: 1;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  transition: background var(--transition-fast);
+}
+
+.password-meter__bar.is-weak {
+  background: var(--color-danger);
+}
+.password-meter__bar.is-fair {
+  background: var(--color-warning);
+}
+.password-meter__bar.is-good {
+  background: var(--color-secondary);
+}
+.password-meter__bar.is-strong {
+  background: var(--color-success);
+}
+
+.password-meter__label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.password-rules {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  margin-top: var(--space-2);
+}
+.password-rules li {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.password-rules li::before {
+  content: "○";
+  color: var(--color-text-muted);
+}
+.password-rules li.is-met {
+  color: var(--color-success);
+}
+.password-rules li.is-met::before {
+  content: "✓";
+  color: var(--color-success);
+}
+
+/* File upload / dropzone */
+.dropzone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  cursor: pointer;
+  background: var(--color-surface);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+  border-color: var(--color-secondary);
+  background: rgba(var(--color-secondary-rgb), 0.05);
+}
+
+.dropzone__icon {
+  color: var(--color-secondary);
+  margin-bottom: var(--space-3);
+}
+.dropzone__icon svg {
+  width: 46px;
+  height: 46px;
+  margin-inline: auto;
+}
+
+.dropzone__title {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-1);
+}
+
+.dropzone__hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.file-list {
+  list-style: none;
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.file-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+
+.file-list__item svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.file-list__remove {
+  margin-left: auto;
+  color: var(--color-danger);
+  padding: 4px;
+}
+
+/* Inline form (newsletter / search) */
+.inline-form {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.inline-form .form-control {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Multi-step indicator */
+.form-steps {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+.form-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+.form-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-surface-alt);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xs);
+}
+.form-step.is-active .form-step__num {
+  background: var(--color-primary);
+  color: #fff;
+}
+.form-step.is-done .form-step__num {
+  background: var(--color-success);
+  color: #fff;
+}

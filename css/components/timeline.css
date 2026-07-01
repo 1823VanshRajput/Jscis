@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Timeline — journal workflow / submission process
+   ========================================================================== */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-left: var(--space-7);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-secondary),
+    rgba(var(--color-secondary-rgb), 0.2)
+  );
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__dot {
+  position: absolute;
+  left: calc(-1 * var(--space-7) + 5px);
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--color-secondary);
+  display: grid;
+  place-items: center;
+}
+
+.timeline__dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.timeline__item:hover .timeline__dot {
+  animation: pulseRing 1.4s ease-out;
+}
+
+.timeline__step {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-secondary);
+}
+
+.timeline__title {
+  font-size: var(--fs-md);
+  margin: 2px 0 var(--space-2);
+}
+
+.timeline__text {
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-2);
+}
+
+.timeline__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  background: var(--color-surface-alt);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Horizontal variant on large screens */
+@media (min-width: 992px) {
+  .timeline--horizontal {
+    flex-direction: row;
+    padding-left: 0;
+    padding-top: var(--space-7);
+    gap: var(--space-4);
+  }
+  .timeline--horizontal::before {
+    left: 8px;
+    right: 8px;
+    top: 15px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      var(--color-secondary),
+      rgba(var(--color-secondary-rgb), 0.2)
+    );
+  }
+  .timeline--horizontal .timeline__item {
+    flex: 1;
+  }
+  .timeline--horizontal .timeline__dot {
+    left: 50%;
+    top: calc(-1 * var(--space-7) + 4px);
+    transform: translateX(-50%);
+  }
+}
