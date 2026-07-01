@@ -4,30 +4,63 @@
 
 import { qsa, prefersReducedMotion } from "../core/helpers.js";
 
-export function initScrollAnimations() {
-  const items = qsa("[data-animate]");
-  if (!items.length) return;
+let revealObserver = null;
+let reduceMotion = false;
 
-  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-visible"));
-    return;
+function reveal(el) {
+  const delay = el.getAttribute("data-delay");
+  if (delay) el.style.setProperty("--delay", `${delay}ms`);
+  el.classList.add("is-visible");
+}
+
+/**
+ * Observe one or more [data-animate] elements (and any [data-animate]
+ * descendants). Safe to call repeatedly and for content injected after the
+ * initial page load — that is what keeps dynamically rendered cards visible.
+ */
+export function observeAnimated(scope = document) {
+  const roots = scope instanceof Element && scope.hasAttribute("data-animate")
+    ? [scope, ...qsa("[data-animate]", scope)]
+    : qsa("[data-animate]", scope);
+
+  roots.forEach((el) => {
+    if (el.dataset.animateBound) return;
+    el.dataset.animateBound = "1";
+    if (reduceMotion || !revealObserver) reveal(el);
+    else revealObserver.observe(el);
+  });
+}
+
+export function initScrollAnimations() {
+  reduceMotion = prefersReducedMotion() || !("IntersectionObserver" in window);
+
+  if (!reduceMotion) {
+    revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            reveal(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
   }
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const delay = entry.target.getAttribute("data-delay");
-          if (delay) entry.target.style.setProperty("--delay", `${delay}ms`);
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-  );
+  observeAnimated(document);
 
-  items.forEach((el) => observer.observe(el));
+  // Auto-observe [data-animate] elements added later (e.g. rendered cards).
+  if ("MutationObserver" in window) {
+    const mo = new MutationObserver((mutations) => {
+      mutations.forEach((m) => {
+        m.addedNodes.forEach((node) => {
+          if (node.nodeType === 1) observeAnimated(node);
+        });
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
 }
 
 /** Lazy-load images marked with data-src. */
